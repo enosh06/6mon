@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <script>
+        window.__errors = [];
+        window.onerror = function(message, source, lineno, colno, error) {
+            window.__errors.push({message, source, lineno, colno, error: error ? error.stack : null});
+            return false;
+        };
+    </script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy 6 Months, My Love ❤️</title>
+    <meta name="description" content="An ultra-premium, cinematic, romantic digital experience celebrating six beautiful months of love, laughter, and memories.">
+    
+    <!-- SEO Meta Tags -->
+    <meta property="og:title" content="Happy 6 Months, My Love">
+    <meta property="og:description" content="A magical love story dedicated to you.">
+    <meta property="og:type" content="website">
+
+    <!-- Fonts: Serif Playfair, Sans Montserrat, Handwritten Caveat -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;700&family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <!-- CSS Stylesheet -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <!-- 1. PREANIMATED LOADING SCREEN -->
+    <div id="loader" class="loader-container">
+        <div class="loader-content">
+            <div class="loader-heart-wrapper">
+                <svg class="loader-heart" viewBox="0 0 32 29.6">
+                    <path d="M23.6,0c-3.4,0-6.3,2.7-7.6,5.6C14.7,2.7,11.8,0,8.4,0C3.8,0,0,3.8,0,8.4c0,9.4,9.5,11.9,16,21.2
+                    c6.1-9.3,16-12.1,16-21.2C32,3.8,28.2,0,23.6,0z"/>
+                </svg>
+                <div class="loader-pulse"></div>
+            </div>
+            <h2 class="loader-text">Loading Our Memories...</h2>
+            <div class="loader-progress-bar">
+                <div class="loader-progress" id="loaderProgress"></div>
+            </div>
+            <p class="loader-percentage" id="loaderPercentage">0%</p>
+            <p class="loader-quote">"In all the world, there is no heart for me like yours."</p>
+        </div>
+    </div>
+
+    <!-- 2. CANVAS LAYERS -->
+    <!-- Background Canvas for Three.js Starfield / Aurora -->
+    <div id="bg-webgl-container" class="bg-webgl-container"></div>
+    
+    <!-- Overlay Canvas for Heart Trails -->
+    <canvas id="cursorTrailCanvas" class="cursor-trail-canvas"></canvas>
+    
+    <!-- Overlay Canvas for Surprise Fireflies / Hearts -->
+    <canvas id="effectsCanvas" class="effects-canvas"></canvas>
+
+    <!-- 3. FIXED CONTROLS -->
+    <!-- Ambient Music Control -->
+    <div class="music-player-widget" id="musicWidget">
+        <button class="music-toggle-btn" id="musicToggleBtn" aria-label="Toggle Soundtrack">
+            <div class="vinyl-disc-container">
+                <div class="vinyl-disc" id="vinylDisc">
+                    <div class="vinyl-center"></div>
+                </div>
+                <span class="music-icon">🎵</span>
+            </div>
+            <span class="music-status-text">Play Our Song</span>
+        </button>
+    </div>
+
+    <!-- Secret Love Notes Drawer (Floating Diary Toggle) -->
+    <button class="secret-drawer-toggle" id="drawerToggleBtn" aria-label="Open Love Notes">
+        <span class="heart-icon-badge">💌</span>
+    </button>
+
+    <div class="diary-drawer" id="diaryDrawer">
+        <div class="drawer-header">
+            <h3>Our Secret Notes</h3>
+            <button class="close-drawer-btn" id="closeDrawerBtn" aria-label="Close">&times;</button>
+        </div>
+        <div class="drawer-content">
+            <p class="drawer-intro">A few silent whispers I keep close to my heart... ✨</p>
+            <div class="diary-card">
+                <span class="diary-date">Day 1</span>
+                <p>"When I first saw you, I didn't know you would become my whole world. But looking back, I think my soul knew."</p>
+            </div>
+            <div class="diary-card">
+                <span class="diary-date">Late Night Chat</span>
+                <p>"I love how we can talk about everything and nothing at all. You feel like home, and that is my favorite feeling."</p>
+            </div>
+            <div class="diary-card">
+                <span class="diary-date">Just a Thought</span>
+                <p>"Six months of laughing with you, and my heart still skips a beat when your name pops up on my screen."</p>
+            </div>
+            <p class="drawer-hint">💡 Try typing "LOVE" anywhere on the screen for a surprise...</p>
+        </div>
+    </div>
+
+    <!-- Easter Egg Screen Flash -->
+    <div class="easter-egg-overlay" id="easterEggOverlay">
+        <div class="easter-egg-content">
+            <h2>You Unlocked My Heart! 💖</h2>
+            <p>Every second with you is a second of absolute magic.</p>
+        </div>
+    </div>
+
+    <!-- 4. MAIN EXPERIENTIAL WRAPPER -->
+    <div class="main-wrapper" id="smooth-wrapper">
+        <div id="smooth-content">
+
+            <!-- HERO SECTION -->
+            <section class="section hero-section" id="heroSection">
+                <div class="hero-aurora"></div>
+                <div class="hero-card-container">
+                    <h2 class="hero-subtitle animate-fade-in">Happy 6 Months, My Love ❤️</h2>
+                    <h1 class="hero-title animate-glow">Six months may sound small to the world...</h1>
+                    <p class="hero-paragraph animate-fade-in">...but every single day with you has become one of my favorite memories.</p>
+                    <button class="btn btn-primary glow-btn" id="beginBtn">
+                        <span>Begin Our Journey</span>
+                        <div class="btn-glow-effect"></div>
+                    </button>
+                </div>
+                <div class="scroll-down-indicator" id="scrollDownBtn">
+                    <span class="scroll-text">Scroll to explore</span>
+                    <div class="scroll-mouse">
+                        <div class="scroll-wheel"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- LOVE COUNTER SECTION -->
+            <section class="section counter-section" id="counterSection">
+                <div class="section-container">
+                    <div class="glass-header">
+                        <h2 class="section-title">Our Love Counter</h2>
+                        <p class="section-subtitle">Counting every beautiful second we've shared</p>
+                    </div>
+
+                    <div class="counter-display" id="counterDisplay">
+                        <div class="counter-card" data-aos="fade-up">
+                            <span class="counter-number" id="daysVal">00</span>
+                            <span class="counter-label">Days</span>
+                        </div>
+                        <div class="counter-card" data-aos="fade-up" data-delay="1">
+                            <span class="counter-number" id="hoursVal">00</span>
+                            <span class="counter-label">Hours</span>
+                        </div>
+                        <div class="counter-card" data-aos="fade-up" data-delay="2">
+                            <span class="counter-number" id="minutesVal">00</span>
+                            <span class="counter-label">Minutes</span>
+                        </div>
+                        <div class="counter-card" data-aos="fade-up" data-delay="3">
+                            <span class="counter-number" id="secondsVal">00</span>
+                            <span class="counter-label">Seconds</span>
+                        </div>
+                    </div>
+                    
+                    <p class="counter-footer">Since February 13, 2026 – The day my world changed 💖</p>
+                </div>
+            </section>
+
+            <!-- LOVE TIMELINE SECTION -->
+            <section class="section timeline-section" id="timelineSection">
+                <div class="section-container">
+                    <div class="glass-header">
+                        <h2 class="section-title">Our Love Timeline</h2>
+                        <p class="section-subtitle">Six months of magical steps, hand in hand</p>
+                    </div>
+
+                    <div class="timeline-wrapper">
+                        <!-- Vertical progress line -->
+                        <div class="timeline-progress-line" id="timelineProgressLine"></div>
+                        <div class="timeline-base-line"></div>
+
+                        <!-- Milestone 1 -->
+                        <div class="timeline-item left-item" id="milestone1">
+                            <div class="timeline-dot">🌸</div>
+                            <div class="timeline-card glass-card">
+                                <span class="timeline-date">Step 1</span>
+                                <h3>The day we met</h3>
+                                <p>A simple intersection of paths that rewrite our destinies. It started with a look and a heartbeat, and the world hasn't been the same since.</p>
+                            </div>
+                        </div>
+
+                        <!-- Milestone 2 -->
+                        <div class="timeline-item right-item" id="milestone2">
+                            <div class="timeline-dot">💕</div>
+                            <div class="timeline-card glass-card">
+                                <span class="timeline-date">Step 2</span>
+                                <h3>Our first long conversation</h3>
+                                <p>Time completely vanished. The sun set, the moon rose, and we were still talking about our dreams, our fears, and everything in between.</p>
+                            </div>
+                        </div>
+
+                        <!-- Milestone 3 -->
+                        <div class="timeline-item left-item" id="milestone3">
+                            <div class="timeline-dot">✨</div>
+                            <div class="timeline-card glass-card">
+                                <span class="timeline-date">Step 3</span>
+                                <h3>Our favorite memories</h3>
+                                <p>From late-night calls to quiet walks, freezing our favorite moments in our hearts. Every picture we took and every joke we shared became a treasure.</p>
+                            </div>
+                        </div>
+
+                        <!-- Milestone 4 -->
+                        <div class="timeline-item right-item" id="milestone4">
+                            <div class="timeline-dot">😂</div>
+                            <div class="timeline-card glass-card">
+                                <span class="timeline-date">Step 4</span>
+                                <h3>Our inside jokes</h3>
+                                <p>Those silly phrases and glances that only we understand. The sound of your laugh in those moments is my absolute favorite symphony.</p>
+                            </div>
+                        </div>
+
+                        <!-- Milestone 5 -->
+                        <div class="timeline-item left-item" id="milestone5">
+                            <div class="timeline-dot">❤️</div>
+                            <div class="timeline-card glass-card">
+                                <span class="timeline-date">Step 5</span>
+                                <h3>The little things I love about you</h3>
+                                <p>The way you care, your patience, how you check on me, and how you make ordinary, quiet days feel incredibly magical and safe.</p>
+                            </div>
+                        </div>
+
+                        <!-- Milestone 6 -->
+                        <div class="timeline-item right-item" id="milestone6">
+                            <div class="timeline-dot">💍</div>
+                            <div class="timeline-card glass-card">
+                                <span class="timeline-date">Step 6</span>
+                                <h3>Today — Six Beautiful Months</h3>
+                                <p>Half a year of loving you. Six months of growing, sharing, and looking forward to an eternity of more chapters. Happy anniversary, my heart.</p>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </section>
+
+            <!-- REASONS I LOVE YOU SECTION -->
+            <section class="section reasons-section" id="reasonsSection">
+                <div class="section-container">
+                    <div class="glass-header">
+                        <h2 class="section-title">Reasons I Love You</h2>
+                        <p class="section-subtitle">Hover to reveal the glow in my heart</p>
+                    </div>
+
+                    <div class="reasons-grid">
+                        <div class="reason-card glass-card" data-reason="smile">
+                            <div class="card-inner">
+                                <span class="reason-icon">❤️</span>
+                                <h3>Your smile</h3>
+                                <p>It breaks through my worst clouds and reminds me of everything good in this world.</p>
+                            </div>
+                            <div class="card-glow"></div>
+                        </div>
+
+                        <div class="reason-card glass-card" data-reason="kindness">
+                            <div class="card-inner">
+                                <span class="reason-icon">❤️</span>
+                                <h3>Your kindness</h3>
+                                <p>The gentle way you treat the world, and the safe, soft space you create for us.</p>
+                            </div>
+                            <div class="card-glow"></div>
+                        </div>
+
+                        <div class="reason-card glass-card" data-reason="care">
+                            <div class="card-inner">
+                                <span class="reason-icon">❤️</span>
+                                <h3>The way you care</h3>
+                                <p>Attentive, loving, and always knowing exactly when I need your hand to hold.</p>
+                            </div>
+                            <div class="card-glow"></div>
+                        </div>
+
+                        <div class="reason-card glass-card" data-reason="laugh">
+                            <div class="card-inner">
+                                <span class="reason-icon">❤️</span>
+                                <h3>Your laugh</h3>
+                                <p>My favorite sound, full of life, warmth, and absolute joy.</p>
+                            </div>
+                            <div class="card-glow"></div>
+                        </div>
+
+                        <div class="reason-card glass-card" data-reason="eyes">
+                            <div class="card-inner">
+                                <span class="reason-icon">❤️</span>
+                                <h3>Your eyes</h3>
+                                <p>Where I see my future, my peace, and the reflection of a love that is pure.</p>
+                            </div>
+                            <div class="card-glow"></div>
+                        </div>
+
+                        <div class="reason-card glass-card" data-reason="magic">
+                            <div class="card-inner">
+                                <span class="reason-icon">❤️</span>
+                                <h3>Making ordinary days magical</h3>
+                                <p>How even a simple conversation with you becomes the best highlight of my entire day.</p>
+                            </div>
+                            <div class="card-glow"></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- MEMORY GALLERY SECTION -->
+            <section class="section gallery-section" id="gallerySection">
+                <div class="section-container">
+                    <div class="glass-header">
+                        <h2 class="section-title">Memory Gallery</h2>
+                        <p class="section-subtitle">Snapshots of our 6-month journey (Click to step inside)</p>
+                    </div>
+
+                    <div class="gallery-grid">
+                        <div class="gallery-item glass-card" data-index="1">
+                            <div class="gallery-image-wrapper">
+                                <img src="images/shadow.jpg" alt="Shadow Whispers" class="gallery-img">
+                            </div>
+                            <div class="gallery-info">
+                                <h4>Shadow Whispers</h4>
+                                <p>Quiet silhouettes of our love</p>
+                            </div>
+                        </div>
+
+                        <div class="gallery-item glass-card" data-index="2">
+                            <div class="gallery-image-wrapper">
+                                <img src="images/hands.jpg" alt="Locked Fingers" class="gallery-img">
+                            </div>
+                            <div class="gallery-info">
+                                <h4>Locked Fingers</h4>
+                                <p>Our hands fit together perfectly</p>
+                            </div>
+                        </div>
+
+                        <div class="gallery-item glass-card" data-index="3">
+                            <div class="gallery-image-wrapper">
+                                <img src="images/videocall.jpg" alt="Virtual Hearts" class="gallery-img">
+                            </div>
+                            <div class="gallery-info">
+                                <h4>Virtual Hearts</h4>
+                                <p>No distance can fade our smile</p>
+                            </div>
+                        </div>
+
+                        <div class="gallery-item glass-card" data-index="4">
+                            <div class="gallery-image-wrapper">
+                                <img src="images/selfie.jpg" alt="Warm Hugs" class="gallery-img">
+                            </div>
+                            <div class="gallery-info">
+                                <h4>Warm Hugs</h4>
+                                <p>My favorite place is in your arms</p>
+                            </div>
+                        </div>
+
+                        <div class="gallery-item glass-card" data-index="5">
+                            <div class="gallery-image-wrapper">
+                                <img src="images/cuddle.jpg" alt="Sweet Cuddles" class="gallery-img">
+                            </div>
+                            <div class="gallery-info">
+                                <h4>Sweet Cuddles</h4>
+                                <p>Celebrating six months of absolute joy</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- MEMORY MODAL LIGHTBOX -->
+            <div class="gallery-modal" id="galleryModal">
+                <div class="modal-overlay" id="modalOverlay"></div>
+                <div class="modal-wrapper-content">
+                    <button class="modal-close-btn" id="modalCloseBtn" aria-label="Close Lightbox">&times;</button>
+                    <div class="modal-image-container">
+                        <img src="" alt="Zoomed Memory" id="modalImage" class="modal-img">
+                        <div class="modal-hearts-container" id="modalHeartsContainer"></div>
+                    </div>
+                    <div class="modal-text-container">
+                        <h3 id="modalTitle">Memory Title</h3>
+                        <p id="modalDesc">Memory description goes here...</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- LOVE LETTER SECTION -->
+            <section class="section letter-section" id="letterSection">
+                <div class="section-container">
+                    <div class="glass-header">
+                        <h2 class="section-title">A Letter From My Heart</h2>
+                        <p class="section-subtitle">Click the envelope below to read my thoughts</p>
+                    </div>
+
+                    <div class="envelope-wrapper" id="envelopeWrapper">
+                        <div class="envelope" id="letterEnvelope">
+                            <div class="envelope-back"></div>
+                            <div class="envelope-paper" id="envelopePaper">
+                                <div class="letter-inner-content">
+                                    <h3 class="letter-title">To My Favorite Person,</h3>
+                                    <div class="letter-text-box" id="letterTextBox">
+                                        <!-- Lines will be dynamically generated by typewriter animation -->
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="envelope-left"></div>
+                            <div class="envelope-right"></div>
+                            <div class="envelope-top" id="envelopeTop"></div>
+                            <div class="envelope-shadow"></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SURPRISE SECTION -->
+            <section class="section surprise-section" id="surpriseSection">
+                <div class="section-container text-center">
+                    <div class="glass-header">
+                        <h2 class="section-title">A Special Surprise</h2>
+                        <p class="section-subtitle">Click the beating heart to release the fireflies</p>
+                    </div>
+
+                    <div class="surprise-heart-container">
+                        <button class="surprise-heart-btn" id="surpriseHeartBtn" aria-label="Release Surprise">
+                            <svg class="beating-heart-svg" viewBox="0 0 32 29.6">
+                                <path d="M23.6,0c-3.4,0-6.3,2.7-7.6,5.6C14.7,2.7,11.8,0,8.4,0C3.8,0,0,3.8,0,8.4c0,9.4,9.5,11.9,16,21.2
+                                c6.1-9.3,16-12.1,16-21.2C32,3.8,28.2,0,23.6,0z"/>
+                            </svg>
+                            <span class="heart-pulse-wave"></span>
+                        </button>
+                    </div>
+
+                    <div class="surprise-reveal-card glass-card hidden" id="surpriseRevealCard">
+                        <h2 class="surprise-title animate-bounce">I Love You ❤️</h2>
+                        <p class="surprise-text">Thank you for making the last six months the happiest chapter of my life.</p>
+                        <div class="surprise-fireflies-indicator">✨ Sparkles & Fireflies Active ✨</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- FINAL SCENE SECTION -->
+            <section class="section final-section" id="finalSection">
+                <!-- Shooting star containers dynamically injected or CSS -->
+                <div class="shooting-stars-container" id="shootingStarsContainer"></div>
+                <div class="aurora-sky"></div>
+                
+                <!-- Moon Element -->
+                <div class="moon-element" id="moonElement">
+                    <div class="moon-glow"></div>
+                </div>
+
+                <!-- SVG Constellations -->
+                <svg class="constellation-svg" id="constellationSvg" viewBox="0 0 1000 600" preserveAspectRatio="xMidYMid slice">
+                    <!-- Heart Constellation Lines -->
+                    <path class="constellation-line" id="constLine1" d="M 500,200 L 450,150" />
+                    <path class="constellation-line" id="constLine2" d="M 450,150 L 380,170" />
+                    <path class="constellation-line" id="constLine3" d="M 380,170 L 350,240" />
+                    <path class="constellation-line" id="constLine4" d="M 350,240 L 400,320" />
+                    <path class="constellation-line" id="constLine5" d="M 400,320 L 500,420" />
+                    <path class="constellation-line" id="constLine6" d="M 500,420 L 600,320" />
+                    <path class="constellation-line" id="constLine7" d="M 600,320 L 650,240" />
+                    <path class="constellation-line" id="constLine8" d="M 650,240 L 620,170" />
+                    <path class="constellation-line" id="constLine9" d="M 620,170 L 550,150" />
+                    <path class="constellation-line" id="constLine10" d="M 550,150 L 500,200" />
+                    
+                    <!-- Constellation Stars -->
+                    <circle class="constellation-star" cx="500" cy="200" r="5" />
+                    <circle class="constellation-star" cx="450" cy="150" r="4" />
+                    <circle class="constellation-star" cx="380" cy="170" r="4" />
+                    <circle class="constellation-star" cx="350" cy="240" r="5" />
+                    <circle class="constellation-star" cx="400" cy="320" r="4" />
+                    <circle class="constellation-star" cx="500" cy="420" r="6" />
+                    <circle class="constellation-star" cx="600" cy="320" r="4" />
+                    <circle class="constellation-star" cx="650" cy="240" r="5" />
+                    <circle class="constellation-star" cx="620" cy="170" r="4" />
+                    <circle class="constellation-star" cx="550" cy="150" r="4" />
+                </svg>
+
+                <div class="section-container text-center final-content-box">
+                    <div class="final-texts">
+                        <p class="final-quote" id="finalQuoteText">"If I had to choose again... I'd choose you every single time."</p>
+                        <h2 class="final-heading" id="finalHeadingText">Happy 6 Months ❤️</h2>
+                    </div>
+
+                    <div class="final-pulsing-heart" id="finalHeart">
+                        <svg class="final-heart-svg" viewBox="0 0 32 29.6">
+                            <path d="M23.6,0c-3.4,0-6.3,2.7-7.6,5.6C14.7,2.7,11.8,0,8.4,0C3.8,0,0,3.8,0,8.4c0,9.4,9.5,11.9,16,21.2
+                            c6.1-9.3,16-12.1,16-21.2C32,3.8,28.2,0,23.6,0z"/>
+                        </svg>
+                        <div class="heart-pulse-wave golden-wave"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- FOOTER -->
+            <footer class="footer">
+                <div class="footer-container">
+                    <p class="footer-made-with">Made with love, forever and always. ❤️</p>
+                    <p class="footer-copyright">© 2026 • Our 6-Month Anniversary Space</p>
+                </div>
+            </footer>
+
+        </div>
+    </div>
+
+    <!-- 5. SCRIPTS LOADING -->
+    <!-- Three.js (For Background Starfield) -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    
+    <!-- GSAP & Plugins (For Timeline, Scroll Animations) -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    
+    <!-- Lenis (Smooth Scroll) -->
+    <script src="https://unpkg.com/lenis@1.1.5/dist/lenis.min.js"></script>
+    
+    <!-- Canvas Confetti (For Celebration Sparks) -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    
+    <!-- Main JS Application Logic -->
+    <script src="script.js?v=5"></script>
+</body>
+</html>
